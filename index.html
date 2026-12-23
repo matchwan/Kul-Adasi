@@ -69,6 +69,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <div id="tuslar"></div>
 </div>
 
+<!-- TAM EKRAN SORUSU -->
+<style>#tamS{position:absolute;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px;background:#06181ae8}#tamS h2{font-size:clamp(40px,14cqh,70px)}#tamS p{margin:0 0 6px;color:var(--soluk);max-width:30em}#tamS .tus{justify-content:center;width:min(80cqw,340px)}#tamE{min-height:62px;font-size:22px}</style>
+<div id="tamS" role="dialog" aria-labelledby="tamB" hidden><h2 id="tamB">Kül Adası</h2><p>Oyun tam ekranda daha rahat oynanır.</p><button class="tus b" id="tamE"></button><button class="tus" id="tamH">Böyle devam et</button></div>
+
 <!-- YÜKLEME -->
 <style>
 #yukle{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,#7a3a1c 0,#1b2f30 45%,#081719 100%);z-index:5;padding:20px}#yukle h2{font-size:clamp(54px,22cqh,120px);text-shadow:0 4px 24px #000}#yukle p{font-size:19px;max-width:32em;margin:8px 0 18px;color:var(--soluk)}#yukle div{width:min(60cqw,380px);height:8px;background:#041012;border-radius:4px;overflow:hidden}#yukle div i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#cf4a32,#ffb45a);transition:transform .25s}
@@ -1689,12 +1693,15 @@ async function gruba(kod, sessiz) {
 }
 function grupAyril() { Ag.ayril(); O.ben.j = 0; O.ben.rd = 0; O.kurucu = true; for (const [k, p] of [...O.oy]) if (!p.ben) oyuncuSil(k); Ag.lobi({ kod: null }); try { history.replaceState(null, '', location.pathname + location.search); sessionStorage.removeItem('kul-kod'); } catch (e) { } }
 function adAl(oku) { const a = oku ? $('#ad').value.trim().slice(0, 14) : K.ad; if (a !== K.ad) { K.ad = a; kaydet(); } benHazirla(); Ag.lobi({ n: O.ben.n, sv: K.sv }); }
+function tamEkran() { const e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen, yok = () => duyur('Tam ekran bu görünümde kapalı.'); try { if (!f) return yok(); Promise.resolve(f.call(e, { navigationUI: 'hide' })).then(() => screen.orientation?.lock?.('landscape')?.catch?.(() => { })).catch(yok); } catch (x) { yok(); } }
+// Açılışta sorulur; zaten tam ekransa, ana ekrandan açıldıysa ya da tarayıcı izin vermiyorsa çıkmaz
+function tamSor() { if (document.fullscreenElement || document.webkitFullscreenElement || !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches) return; $('#tamE').innerHTML = ikon('tam') + 'Tam ekran yap'; $('#tamS').hidden = false; }
 function dugmeler() {
   const t = (s, f) => $(s).onclick = () => { Ses.ac(); Ses.cal('tik'); f(); }; $('#bKur').innerHTML = ikon('kalkan') + 'Grup kur <small>arkadaşlarla</small>'; $('#bTek').innerHTML = ikon('kilic') + 'Tek başına oyna'; $('#bEkip').innerHTML = ikon('canta') + 'Çanta <u></u><small></small>'; $('#bKah').innerHTML = ikon('zirh') + 'Kahramanlar'; $('#ad').value = K.ad; $('#ad').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); }; $('#bOlus').onclick = () => { Ses.ac(); olustur(); };
   t('#bKur', () => gruba('')); t('#bKatil', () => { const k = $('#kod').value.trim().toLocaleUpperCase('en').replace(/[^A-Z]/g, ''); if (k.length !== 4) { $('#hata').textContent = 'Grup kodu dört harftir.'; return; } gruba(k); }); $('#kod').onkeydown = e => { if (e.key === 'Enter') $('#bKatil').click(); };
   t('#bTek', () => { adAl(); ekranAc('sefer'); }); t('#bGir', () => kosuBaslat(secim.d, secim.df, secim.kb)); t('#bEkip', () => { ekSek = 'esya'; ekranAc('ekip'); }); t('#bEkip2', () => { ekSek = 'esya'; ekranAc('ekip'); }); for (const i of ['#bSinif', '#bKah', '#bKah2']) t(i, () => olusturAc()); t('#bCanD', () => { ekSek = 'esya'; ekranAc('ekip'); }); t('#bSonC', () => { kampaDon(); ekSek = 'esya'; ekranAc('ekip'); }); t('#bVaz', olusturVaz); for (const i of ['#bAyar', '#bAy2']) t(i, () => { ayarCiz(); ekranAc('ayar'); }); for (const i of ['#bYar', '#bYa2']) t(i, () => { yardimCiz(); ekranAc('yardim'); });
   for (const e of $$('[data-geri]')) e.onclick = () => { Ses.ac(); Ses.cal('tik'); geri(); }; t('#bAyril', () => { grupAyril(); ekranAc('ana'); }); t('#bBas', () => { if (O.kurucu) kosuBaslat(secim.d, secim.df, secim.kb); else { O.ben.rd = O.ben.rd ? 0 : 1; arayuzYenile(); } }); t('#bDev', () => ekranAc('oyun')); t('#bDur', () => ekranAc('dur')); t('#bCik', kosudanCik); t('#bKamp', kampaDon); t('#bSoz', () => { $('#sozler').hidden = !$('#sozler').hidden; });
-  t('#bTam', () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape').catch(() => { })).catch(() => duyur('Tam ekran bu görünümde kapalı.')); } catch (e) { duyur('Tam ekran bu görünümde kapalı.'); } });
+  t('#bTam', () => { if (document.fullscreenElement) document.exitFullscreen(); else tamEkran(); }); t('#tamE', () => { $('#tamS').hidden = true; tamEkran(); }); t('#tamH', () => { $('#tamS').hidden = true; });
   $('#bKop').onclick = async e => { const m = `Kül Adası'nda grup kurdum. Kod: ${Ag.kod}${window.claude ? '' : ' ' + location.origin + location.pathname + '#' + Ag.kod}`; let ok = 1; try { await navigator.clipboard.writeText(m); } catch (x) { ok = 0; } e.target.textContent = ok ? 'Kopyalandı' : `Kod: ${Ag.kod}`; setTimeout(() => e.target.textContent = 'Daveti kopyala', 2000); };
 }
 
@@ -1705,7 +1712,7 @@ async function basla0(sicak) {
   try { if (dokunmatik && Math.min(innerWidth, innerHeight) < 420 && (navigator.hardwareConcurrency || 8) < 6 && !K.rev) K.ayar.kalite = 0; dunyaKur(); efektKur(); kalite = K.ayar.kalite; boyutla(); } catch (e) { console.error(e); return dur('Bu cihazda 3B görüntü açılamadı. Tarayıcıyı güncelleyip yeniden dene.'); }
   try { await Promise.all([varlikYukle(k => cb(k * .92)), tasYukle()]); } catch (e) { console.error(e); return dur('Oyun dosyaları yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'); } cb(1);
   Ses.dzy = K.ayar.ses; Ses.muz = K.ayar.muz ?? .6; Ses.hazirla(); girisKur(); kaliteAyarla(K.ayar.kalite); rigYenile(O.ben, 1); O.yuklendi = 1; let eski = null; try { eski = sicak?.kod || sessionStorage.getItem('kul-kod'); } catch (e) { } const hs = /^#([A-Z]{4})$/.exec(location.hash)?.[1]; if (hs || eski) $('#kod').value = hs || eski;
-  if (K.sinif) ekranAc('ana'); else { O.sonraKod = eski; olusturAc(1); } if (!window.OYUN_TEST) requestAnimationFrame(dongu);
+  if (K.sinif) ekranAc('ana'); else { O.sonraKod = eski; olusturAc(1); } tamSor(); if (!window.OYUN_TEST) requestAnimationFrame(dongu);
   Ag.dinle = () => { if (acikEkran === 'ana') arayuzKirli = 1; }; Ag.hazirla().then(() => { Ag.lobi({ n: O.ben.n, sv: K.sv }); if (eski && K.sinif && (Ag.mod === 'oda' || Ag.mod === 'peer')) gruba(eski, 1); }); bulutKayit();
 }
 window.claude?.hot?.snapshot?.(() => ({ kod: Ag.kod })); if (window.claude?.hot?.ready) window.claude.hot.ready(basla0); else basla0(window.claude?.hot?.data ?? {});
