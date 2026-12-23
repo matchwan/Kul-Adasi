@@ -2,7 +2,7 @@
 
 Arkadaşlarınla birlikte girdiğin 3B zindan oyunu. Tarayıcıda çalışır, kurulum istemez. Telefonda dokunmatik, bilgisayarda klavye ve fareyle oynanır.
 
-- 5 kahraman: tank, savaşçı, okçu, büyücü, şifacı
+- 6 kahraman: tank, savaşçı, okçu, büyücü, şifacı, kam
 - 3 zindan, 3 ve 5 kişilik gruplar, 4 zorluk
 - Her odadan sonra kut seçimi, boss'lar, renk kademeli eşyalar
 
