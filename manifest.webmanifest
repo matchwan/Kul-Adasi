@@ -6,8 +6,7 @@
  "lang": "tr",
  "start_url": "/Kul-Adasi/",
  "scope": "/Kul-Adasi/",
- "display": "fullscreen",
- "orientation": "landscape",
+ "display": "standalone",
  "background_color": "#0a181c",
  "theme_color": "#0a181c",
  "categories": [
