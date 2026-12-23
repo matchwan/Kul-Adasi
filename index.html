@@ -1116,8 +1116,14 @@ function benHazirla() { const b = O.ben, s = K.sinif || K.on; b.st = istatistik(
 function sinifSec(s) { K.sinif = K.on = s; benHazirla(); }
 const xpGerek = sv => 50 + sv * 42;
 function xpVer(x) { K.xp += x; let y = 0; while (K.xp >= xpGerek(K.sv) && K.sv < 30) { K.xp -= xpGerek(K.sv); K.sv++; K.puan += 3; y++; } return y; }
-// Boss eşyası: kademe zorluktan gelir, tür bütün yuvalar arasından şansla seçilir, eksik parça geç de gelebilir
-function esyaUret(nd, d) { const [, y] = sec(YUVA); return { ...esyaYap(K.sinif, y, nd, 100 + nd * 100 + d * 12 + tam(rast(0, 8)), d), yeni: 1 }; }
+// Boss eşyası: kademe zorluktan gelir, tür bütün yuvalar arasından şansla seçilir, eksik parça geç de gelebilir, 10 eşyada güvence var
+// Şans güvencesi: eksik parça o kademede 10 eşya boyunca gelmezse sıradaki eşya o olur
+const GUVENCE = 10;
+function turSec(nd) {
+  const h = K.kah[K.sinif || K.on], S = (h.srk ||= {})[nd] ||= {}, say = {}, T = [...new Set(YUVA.map(([, t]) => t))]; for (const e of h.esya) if (e.nd >= nd) say[e.y] = (say[e.y] || 0) + 1;
+  const gec = T.filter(t => (say[t] || 0) < (t === 'kupe' || t === 'yuzuk' ? 2 : 1) && (S[t] || 0) >= GUVENCE).sort((a, b) => S[b] - S[a])[0], y = gec || sec(YUVA)[1]; for (const t of T) S[t] = t === y ? 0 : (S[t] || 0) + 1; return y;
+}
+function esyaUret(nd, d) { const y = turSec(nd); return { ...esyaYap(K.sinif, y, nd, 100 + nd * 100 + d * 12 + tam(rast(0, 8)), d), yeni: 1 }; }
 const satBedel = e => (8 + e.nd * 22) * 2 ** (e.yk || 0);
 const esBul = e => (e.yk || 0) >= YUKSELT ? null : K.esya.filter(a => a !== e && a.y === e.y && a.nd === e.nd && (a.yk || 0) === (e.yk || 0) && !kusanili(a.id)).sort((a, b) => bonPuan(a) - bonPuan(b) || a.gs - b.gs)[0];
 function birlestir(e, q) { e.gs = Math.max(e.gs, q.gs); e.yk = (e.yk || 0) + 1; K.esya.splice(K.esya.indexOf(q), 1); return bonusAc(e); }
