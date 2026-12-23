@@ -3063,7 +3063,7 @@ function ozgunAI(B, e, dt, o, h, c, m, y, g) {
 MODOLAY.sd = a => { const t = SALD[a[1]]?.(...a.slice(2)); if (t) { t.t = 0; t.bs = 1; TEH.push(t); } };
 
 // ===== HESAP: Google (istenirse Apple) girişi. Kayıt, oyuncunun kendi bulut kutusunda da durur =====
-const HES_AYAR = window.HES_AYAR || null, HES_K = KN + '-bulut'; // ayar gelene kadar düğmeler görünmez
+const HES_AYAR = window.HES_AYAR || { apiKey: 'AIzaSyCs5dnCkRhPcDWWXl8u1ubw7Py-ZdANLd4', authDomain: 'kul-adasi.firebaseapp.com', projectId: 'kul-adasi', appId: '1:267654777417:web:a82b052ea23c0d7c774d98' }, HES_K = KN + '-bulut'; // herkese açık proje kimliği, gizli anahtar değil
 const kayitDolu = k => !!k?.sinif && (k.v === 1 || k.egitim || Object.values(k.kah || {}).some(h => h.sv > 1) || !!k.oyk?.g);
 const Hes = {
   u: null, a: null, dur: '', hata: '', up: '', rev: -1, kir: 0, son: 0, z: 0, soru: null, is: null, bek: 0,
