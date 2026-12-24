@@ -554,7 +554,7 @@ const ZINDAN = [
   },
 ];
 // ad, düşman canı, düşman hasarı, para çarpanı, düşen iksir boyu
-const ZORLUK = [['Kolay', .85, .78, 1, 0], ['Normal', 1.05, 1, 1.6, 1], ['Zor', 1.3, 1.14, 2.4, 2], ['Cehennem', 1.6, 1.3, 3.6, 3]];
+const ZORLUK = [['Kolay', .9, .82, 1, 0], ['Normal', 1.18, 1.1, 1.6, 1], ['Zor', 1.46, 1.25, 2.4, 2], ['Cehennem', 1.79, 1.43, 3.6, 3]];
 const RENKLER = ['#b5412f', '#2f8f83', '#d7a23a', '#4b6fc4', '#7a4aa8', '#5d8a3c', '#c9c3b1', '#2c3236'];
 const HIZLI_SOZ = ['Hazırım!', 'Toplanın!', 'Can lazım!', 'Geri çekilin!', 'Beni kaldırın!', 'Harikaydı!'];
 
@@ -4036,7 +4036,7 @@ const ErM = BOLUM[4] = {
     if (D.mh[0] <= 0) { const bt = D.gn === 3 ? q[1] >= this.TUR : D.mh.slice(1).some(v => v >= this.EL) || new Set(hep.map(p => this.tk(p.id))).size < 2; if (bt) { D.p = 2; return true; } D.od[0] = [0, q[1], -1]; D.mh[0] = 3.6; olay('er', 0, q[1] + 1); } return true;
   },
   elBitti(t) { O.zam.length = 0; if (t >= 0 && D.gn !== 3) D.mh[1 + t] = (D.mh[1 + t] || 0) + 1; D.od[0] = [2, D.od[0][1], t]; D.rs = 2; D.mh[0] = 3.4; olay('er', 2, t, D.od[0][1]); return true; },
-  golge(o, tur) { const n = Math.max(1, Math.round(O.esN * (.55 + tur * .16) + (tur > 4 ? .4 : 0))), L = [...SILAH_ID].sort(() => Math.random() - .5); O.bekS = n; for (let i = 0; i < n; i++) sonra(.4 + i * .3, () => { const e = dusEkle(O.no++, GOLGE_KOD[L[i % 6]], o.x + (i - (n - 1) / 2) * 3, o.z + 9, 0); e.mh = e.hp = tam(arke(e.kod).can * orKat(zGS()) * (1 + .1 * (tur - 1)) * (n < O.esN ? 1.4 : 1)); e.dog = 1; e.yaw = PI; O.bekS--; }); },
+  golge(o, tur) { const n = Math.max(1, Math.round(O.esN * (.55 + tur * .16) + (tur > 4 ? .4 : 0))), L = [...SILAH_ID].sort(() => Math.random() - .5); O.bekS = n; for (let i = 0; i < n; i++) sonra(.4 + i * .3, () => { const e = dusEkle(O.no++, GOLGE_KOD[L[i % 6]], o.x + (i - (n - 1) / 2) * 3, o.z + 9, 0); e.mh = e.hp = tam(arke(e.kod).can * orKat(zGS()) * 1.12 * (1 + .1 * (tur - 1)) * (n < O.esN ? 1.4 : 1)); e.dog = 1; e.yaw = PI; O.bekS--; }); },
   // ----- Vuruş -----
   hesap(e, kat) { const p = e.pv, b = O.ben, f = clamp(1 + (b.gs - p.gs) / 1400, .87, 1.15); return Math.max(1, tam(kat * .046 * p.mh * PV_AT[b.sl] * PV_DAY[p.sl] * f)); },
   yolla(e, d, o) { benOlay(['pv', e.pv.id, d, tam(Math.min(2, o.s || 0) * 10), tam(clamp(o.c ? -1.2 : o.k || 0, -2, 2) * 10)]); },
@@ -4313,7 +4313,7 @@ const Oyku = BOLUM[5] = {
 
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261224160728';
+const SURUM = '261224161720';
 const Surum = {
   son: 0, var: 0,
   async bak() {
