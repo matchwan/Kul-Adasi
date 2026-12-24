@@ -189,7 +189,7 @@ input[type=text]{width:100%;min-height:48px;background:#06181ae0;border:0;border
 <!-- KADRO -->
 <style>
 #kadro{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(10px + var(--gu)) calc(14px + var(--gr)) calc(10px + var(--ga)) calc(14px + var(--gl));background:linear-gradient(#04141ac0,#04141a00 24%,#04141a00 62%,#04141ad8)}#kdUst{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#kadro h2{font-size:clamp(28px,9.5cqh,48px);text-shadow:0 2px 10px #000}#kadro h2 small{font:700 16px 'Alegreya Sans',sans-serif;color:var(--pas);margin-inline-start:6px}
-#kdL{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 -14px;min-height:0}#kdL button{display:grid;align-content:end;justify-items:center;padding:0 4px 6px;border-radius:14px}#kdL span{display:grid;justify-items:center;padding:5px 12px 6px;border-radius:4px 14px 4px 14px;background:#06181ac8;min-width:min(100%,124px);line-height:1.12;border-bottom:3px solid transparent}#kdL .ik{width:22px;height:22px;color:var(--r)}#kdL b{font:700 23px/1 'Grenze Gotisch',fantasy}#kdL small{font-size:14px;color:var(--soluk);white-space:nowrap}#kdL .se span{background:color-mix(in srgb,var(--r) 30%,#0b2326);border-color:var(--r)}#kdL .se small{color:var(--kemik)}
+#kdL{position:relative;margin:0 -14px;min-height:0}#kdL button{position:absolute;top:0;bottom:0;display:grid;align-content:end;padding:0 0 6px;border-radius:14px}#kdL span{display:grid;justify-items:center;padding:5px 12px 6px;border-radius:4px 14px 4px 14px;background:#06181ac8;min-width:0;line-height:1.12;border-bottom:3px solid transparent}#kdL .ik{width:22px;height:22px;color:var(--r)}#kdL b{font:700 23px/1 'Grenze Gotisch',fantasy}#kdL small{font-size:14px;color:var(--soluk);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#kdL .se span{background:color-mix(in srgb,var(--r) 30%,#0b2326);border-color:var(--r)}#kdL .se small{color:var(--kemik)}
 #kdU{display:flex;gap:7px;flex-wrap:wrap;margin-inline-start:auto}#kdU:empty{display:none}#kdU span{display:flex;align-items:center;gap:6px;background:#06181ad8;padding:3px 10px 3px 4px;border-radius:20px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1.5px #efe7d240}#kdU i{width:24px;height:24px;border-radius:50%;background:var(--c);display:grid;place-items:center}#kdU .ik{width:16px;height:16px}#kdU .ok{box-shadow:inset 0 0 0 2px #8fe59b;color:#c9f7cf}
 #kdAlt{display:flex;gap:9px;padding-top:7px}#kdAlt .tus{width:auto;justify-content:center}#kdTam{flex:1}#kdTam small{margin-inline-start:6px;font-weight:500}
 </style>
@@ -323,7 +323,7 @@ input[type=text]{background:#050d10e0;border:1px solid #8d6a3c99!important;borde
 #sonuc h2{color:#ffe7bd;text-shadow:0 3px 0 #2a0e08,0 0 30px #ffa04a66!important}
 /* kahraman satırları */
 #snf button{border-image-source:var(--c-bos)!important;grid-template-columns:auto minmax(0,1fr)!important;padding:0 12px 0 7px!important;gap:10px!important;font-size:clamp(20px,6.2cqh,28px)!important}#snf .yz{width:clamp(32px,10cqh,46px);height:clamp(32px,10cqh,46px)}#snf .se{border-image-source:var(--c-kan)!important}#snf span{line-height:.95}
-#kdL .se span{border-image-source:var(--c-kan)!important}#kdL span{border-image-source:var(--c-bos)!important;padding:8px 14px 9px!important}#kdL b{color:#fbeecb}
+#kdL .se span{border-image-source:var(--c-kan)!important}#kdL span{border-image-source:var(--c-bos)!important;padding:8px 5px 9px!important}#kdL b{color:#fbeecb;white-space:nowrap}#kdL b em{font:700 16px/1 'Alegreya Sans',sans-serif;color:var(--pas)}#kdL .se b em{color:#ffe2a8}
 #sBil h3,#kadro h2,#olustur h2{color:#fbeecb;text-shadow:0 2px 0 #050c0e,0 3px 14px #000!important}.renk button{border-radius:0!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);outline:0!important;position:relative}.renk .se{outline:0!important;box-shadow:inset 0 0 0 3px #fff3da,inset 0 0 0 5px #0009}
 .uv button{border-image-source:var(--c-bos)!important;border-left:1px solid transparent!important;padding:9px 14px!important}.uv .se{border-image-source:var(--c-yes)!important}.uv button[data-ob]{position:relative;isolation:isolate;min-height:84px!important;align-content:end;border-image-source:var(--c-tus)!important}.uv button[data-ob] .af{position:absolute;inset:6px;z-index:-1;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.uv button[data-ob] .af::after{content:'';position:absolute;inset:0;background:linear-gradient(#0a181c33,#0a181ce6)}.uv button[data-ob]:disabled .af{filter:grayscale(1) brightness(.6)}.uv button[data-ob] b{color:#fff1d0;font:700 22px/1 'Grenze Gotisch',fantasy;text-shadow:0 1px 3px #000}.uv button[data-ob] small{color:#e6dcc2;text-shadow:0 1px 2px #000}
 .eg{border-image-source:var(--c-bos)!important}.eg.v{border-image-source:var(--c-yes)!important;color:#e6ffe9}.eg .yz{width:30px;height:30px}
@@ -2916,12 +2916,20 @@ const Kadro = {
   L: null, grp: 0, t0: 0, mod: 'sec', hal: null, KX: -2.9, KZ: 1.5,
   oynandi: s => { const h = K.kah[s]; return h.oyn > 0 || h.sv > 1 || h.xp > 0 || h.esya.length > YUVA.length; },
   ac(mod = 'sec') { this.mod = mod; secSinif = K.sinif || K.on; ekranAc('kadro'); this.sec(secSinif, 1); },
+  // Kahramanların arası ekran genişliğine göre açılır; adlar her kahramanın tam altında durur
+  adim() { const e = $('#kadro'), W = e.clientWidth, H = e.clientHeight; return W && H ? clamp(Math.atan(W / 6.3 / (H * 1.586)), .11, .19) : .158; },
+  hiza() {
+    const e = $('#kadro'), l = $('#kdL'), W = e.clientWidth, H = e.clientHeight, B = l.children, n = B.length; if (!W || !n) return; const k = W + '|' + H + '|' + l.offsetLeft; if (B[0]._h === k) return; B[0]._h = k;
+    const c = this.kam ||= new THREE.PerspectiveCamera(35, 1, .1, 60), v = this.vk ||= new THREE.Vector3(), R = 7.3, st = this.adim(); c.aspect = W / H; c.updateProjectionMatrix(); c.position.set(this.KX, 1.5, this.KZ - R); c.lookAt(this.KX, .72, this.KZ); c.updateMatrixWorld();
+    const X = [...B].map((_, i) => { const a = ((n - 1) / 2 - i) * st; v.set(this.KX + Math.sin(a) * R, .6, this.KZ - R * (1 - Math.cos(a))).project(c); return (v.x + 1) / 2 * W; }), g = Math.min(...X.slice(1).map((x, i) => x - X[i])) - 6;
+    X.forEach((x, i) => { B[i].style.cssText += `;left:${(x - g / 2 - l.offsetLeft).toFixed(1)}px;width:${g.toFixed(1)}px`; });
+  },
   // Bir kahramana dokununca hemen o olur; gruptaki onay geri alınır
   sec(s, ilk) { const b = O.ben; if (!ilk && s === secSinif && b.sl === s) { this.poz(s); return; } secSinif = s; secEsya = null; if (K.sinif !== s) { sinifSec(s); kaydet(); Ag.lobi({ n: b.n, sv: K.sv }); } if (!ilk && this.mod === 'grup') b.rd = 0; this.poz(s); this.ciz(); },
   poz(s) { const p = this.L?.[s], [k, v] = SINIF[s].poz; if (!p?.rig) return; p.rig.oyna(k, { s: Math.min(1.7, VAR.k[k].s * 1.15), v, vt: .5, gir: .06, cik: .3 }); Ses.cal(s === 'yasam' ? 'isik' : s === 'ates' ? 'ates' : s === 'yay' ? 'ok' : s === 'kam' ? 'davul' : 'agirsavur'); },
   sahne(dt) {
-    if (!this.L) this.L = Object.fromEntries(SILAH_ID.map(s => [s, oyuncuYap('kadro-' + s, false)])); const n = SILAH_ID.length;
-    SILAH_ID.forEach((s, i) => { const p = this.L[s], h = K.kah[s], se = s === secSinif; p.sl = s; p.c = h.c; p.b = h.b; p.gk = gorunum(h); p.sr = sirtGor(); rigYenile(p); const g = p.rig.g, a = ((n - 1) / 2 - i) * .158, x = this.KX + Math.sin(a) * 7.3; p.ile = lerp(p.ile ?? 0, se ? 1 : 0, yum(dt, 7)); g.position.set(x - Math.sin(a) * p.ile * .6, 0, this.KZ - 7.3 * (1 - Math.cos(a)) - Math.cos(a) * p.ile * .6); g.rotation.y = PI + a; g.visible = true; p.rig.guncelle(dt, { hiz: 0, kanat: p.rig.ey ? 1 : 0 }); });
+    if (!this.L) this.L = Object.fromEntries(SILAH_ID.map(s => [s, oyuncuYap('kadro-' + s, false)])); const n = SILAH_ID.length; this.hiza();
+    SILAH_ID.forEach((s, i) => { const p = this.L[s], h = K.kah[s], se = s === secSinif; p.sl = s; p.c = h.c; p.b = h.b; p.gk = gorunum(h); p.sr = sirtGor(); rigYenile(p); const g = p.rig.g, a = ((n - 1) / 2 - i) * this.adim(), x = this.KX + Math.sin(a) * 7.3; p.ile = lerp(p.ile ?? 0, se ? 1 : 0, yum(dt, 7)); g.position.set(x - Math.sin(a) * p.ile * .6, 0, this.KZ - 7.3 * (1 - Math.cos(a)) - Math.cos(a) * p.ile * .6); g.rotation.y = PI + a; g.visible = true; p.rig.guncelle(dt, { hiz: 0, kanat: p.rig.ey ? 1 : 0 }); });
     const C = [SINIF[secSinif].iz, 0xffc84a, 0xffffff]; if (!this.hal) { this.hal = new THREE.Mesh(yerGeo(), ekMat({ n: { value: 6 }, sn: { value: 60 }, c1: { value: Rk(0xffffff) }, c2: { value: Rk(0xffc84a) }, c3: { value: Rk(0xffffff) } }, VF_YER, MUHUR_FS)); this.hal.renderOrder = 3; sKamp.add(this.hal); } const u = this.hal.material.uniforms, q = this.L[secSinif].rig.g.position; u.c1.value.copy(Rk(C[0])); u.k.value = .1 + (O.t * .012) % .4; this.hal.position.set(q.x, .04, q.z); this.hal.scale.setScalar(.95); this.hal.visible = true;
   },
   gizle() { if (!this.L || !this.hal?.visible) return; this.hal.visible = false; for (const p of Object.values(this.L)) if (p.rig) p.rig.g.visible = false; },
@@ -2934,7 +2942,7 @@ const Kadro = {
   gir() { const d = D.d, f = D.df, kb = D.kb, gn = D.gn; this.grp = 0; kosuBaslat(d, f, kb, gn); },
   ciz() {
     const g = this.mod === 'grup' && D.sc, b = O.ben; $('#kdBas').innerHTML = g ? `Kahramanını seç ve onayla <small>${bolumAd()}</small>` : this.mod === 'oyku' ? 'Kimin kıvılcımı uyandı?' : 'Kahramanların'; $('#kdGeri').hidden = !!g && !O.kurucu;
-    $('#kdL').innerHTML = SILAH_ID.map(s => { const h = K.kah[s], S = SINIF[s], y = !this.oynandi(s); return `<button data-kd="${s}" class="${s === secSinif ? 'se' : ''}" style="--r:${hexR(S.iz)}" aria-pressed="${s === secSinif}"><span>${ikon(s === 'kilic' ? 'kalkan' : s)}<b>${S.ad}</b><small>${y ? 'henüz oynanmadı' : `sv ${h.sv} · ${h.sv >= USTA_SV && h.us ? USTA[s][h.us].ad : `değer ${ortGS(h)}`}`}</small></span></button>`; }).join(''); for (const e of $$('[data-kd]')) e.onclick = () => { Ses.ac(); this.sec(e.dataset.kd); };
+    $('#kdL').innerHTML = SILAH_ID.map(s => { const h = K.kah[s], S = SINIF[s], y = !this.oynandi(s); return `<button data-kd="${s}" class="${s === secSinif ? 'se' : ''}" style="--r:${hexR(S.iz)}" aria-pressed="${s === secSinif}"><span>${ikon(s === 'kilic' ? 'kalkan' : s)}<b>${S.ad}${y ? '' : ` <em aria-label="seviye ${h.sv}">${h.sv}</em>`}</b><small>${y ? 'yeni' : h.sv >= USTA_SV && h.us ? USTA[s][h.us].ad : `değer ${ortGS(h)}`}</small></span></button>`; }).join(''); for (const e of $$('[data-kd]')) e.onclick = () => { Ses.ac(); this.sec(e.dataset.kd); }; this.hiza();
     const L = g ? oyuncular() : [], on = L.filter(p => p.rd).length; $('#kdU').innerHTML = L.map(p => `<span class="${p.rd ? 'ok' : ''}" style="--c:${RENKLER[p.c] || RENKLER[0]}"><i>${ikon(p.sl)}</i>${kacis(p.n)}${p.ben ? ' (sen)' : ''} ${p.rd ? '✓' : '…'}</span>`).join('');
     $('#kdGor').hidden = $('#kdTal').hidden = !!g || this.mod === 'oyku'; $('#kdCan').hidden = this.mod === 'oyku'; $('#kdBek').hidden = !(g && O.kurucu && b.rd && on < L.length); const t = $('#kdTam'); t.classList.toggle('b', !(g && b.rd)); t.innerHTML = g ? b.rd ? `Onayladın <small>${on}/${L.length} hazır</small>` : `${SINIF[secSinif].ad} ile onayla` : `${SINIF[secSinif].ad} ile ${this.mod === 'oyku' ? 'uyan' : 'oyna'}`;
   },
@@ -4764,7 +4772,7 @@ const Oyku = BOLUM[5] = {
 
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261225000542';
+const SURUM = '261225003027';
 const Surum = {
   son: 0, var: 0,
   async bak() {
