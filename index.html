@@ -501,7 +501,7 @@ const ARKE = [
 ];
 const ZINDAN = [
   {
-    ad: 'Batık Mahzen', kisa: 'Gelgitin yuttuğu kraliyet mezarları', ara: 'Çapa Ustası Morvan', kural: ['Gelgit', 'Su duvarı odayı süpürür. Işıklı geçitte dur ya da tam çarparken kaçın.'], gs: [100, 195, 300, 405],
+    ad: 'Batık Mahzen', kisa: 'Gelgitin yuttuğu kraliyet mezarları', ara: 'Çapa Ustası Morvan', kural: ['Gelgit', 'Su duvarı odayı süpürür. Işıklı geçitte dur ya da tam çarparken kaçın.'], gs: [100, 208, 300, 405],
     hikaye: 'Fırtınada batan Karayosun gemisinin tayfası, denizin altındaki mezarlardan geri döndü.',
     tema: { sis: 0x0d2529, isik: 0xc6d2e0, mes: 0x5ff0cf, mes2: 0xffb469, tas: [102, 110, 108], par: [60, 225, 190], kristal: 0x4fe0c0, ses: 55 },
     dus: ['Boğulmuş Tayfa', 'Kıskaçlı Yengeç', 'Zıpkıncı', 'Medüz Kâhin', 'Çapa Taşıyan', 'Kaptan Karayosun'],
@@ -516,7 +516,7 @@ const ZINDAN = [
     ],
   },
   {
-    ad: 'Kül Madeni', kisa: 'Hiç sönmeyen ocaklar', ara: 'Körükçü Dev', kural: ['Kor yükü', 'İşaretlenen kişi patlar. Düşmanların arasına götür, patlama onlara çok ağır gelir.'], gs: [112, 210, 315, 420],
+    ad: 'Kül Madeni', kisa: 'Hiç sönmeyen ocaklar', ara: 'Körükçü Dev', kural: ['Kor yükü', 'İşaretlenen kişi patlar. Düşmanların arasına götür, patlama onlara çok ağır gelir.'], gs: [112, 222, 315, 420],
     hikaye: 'Madenciler dağın kalbine ulaştı. Kalp hâlâ atıyordu.',
     tema: { sis: 0x1d1518, isik: 0xaab8d4, mes: 0xff7a35, mes2: 0xffc46b, tas: [90, 84, 86], par: [255, 104, 32], kristal: 0xff6a2a, ses: 46 },
     dus: ['Kömür Madenci', 'Kor Semenderi', 'Çivi Tüfekçi', 'Köz Ruhu', 'Kaya Devi', 'Ocak Ustası Goran'],
@@ -531,7 +531,7 @@ const ZINDAN = [
     ],
   },
   {
-    ad: 'Kızıl Tapınak', kisa: 'Gecenin son duası', ara: 'Taş Ana', kural: ['Kızıl Bakış', 'Gökteki göz açılınca bir sütunun arkasına saklan.'], gs: [125, 225, 330, 435],
+    ad: 'Kızıl Tapınak', kisa: 'Gecenin son duası', ara: 'Taş Ana', kural: ['Kızıl Bakış', 'Gökteki göz açılınca bir sütunun arkasına saklan.'], gs: [125, 236, 330, 435],
     hikaye: 'Rahibe Selvara adayı kurtarmak için geceye dua etti. Gece cevap verdi.',
     tema: { sis: 0x1c1228, isik: 0xd4d2f0, mes: 0xd257ff, mes2: 0xff6a7c, tas: [116, 110, 116], par: [206, 70, 235], kristal: 0xc65cff, ses: 41 },
     dus: ['Mezar Muhafızı', 'Gölge Kurt', 'Kanatlı Okçu', 'Kan Rahibi', 'Taş Bekçi', 'Rahibe Selvara'],
@@ -1811,7 +1811,7 @@ function etkilesim(dt) {
   O.etk ||= modu()?.etk?.() || null; if (!O.etk || !G.etk) { b.kald = 0; return; } if (O.etk.t === 'san') { G.etk = 0; sandikAc(O.etk.o); return; } if (b.hiz > .5 || b.eyl) { b.kald = 0; return; } b.kald += dt / 2.2 * (1 + ekB('kal')); if (b.kald >= 1) { b.kald = 0; G.etk = 0; if (O.etk.f) { O.etk.f(); return; } benOlay(['rv', O.etk.p.id]); Ses.cal('isik'); }
 }
 // İlk zorluklarda sandıktan eşya da çıkar; çoğu zaman giydiğin yükseltilmemiş bir eşyanın eşidir, böylece +1 erken tadılır
-const SANDIK_ES = [.7, .4, .15, .1], SANDIK_ESLI = .65;
+const SANDIK_ES = [1, .6, .2, .1], SANDIK_ESLI = .65;
 function esliUret(nd, d) { const L = YUVA.map(([k]) => esya(K.kus[k])).filter(e => e && e.nd === nd && !(e.yk > 0) && !e.dg && !esBul(e)), e = Math.random() < SANDIK_ESLI && sec(L); if (!e) return esyaUret(nd, d); return { ...esyaYap(K.sinif, e.y, nd, 100 + nd * 100 + Math.min(2, d) * 12 + tam(rast(0, 8)), d, e.yl), yeni: 1 }; }
 function sandikAc(o) { O.kosu.acilan.add(o.i); o.sandikM.acildi = 1; Ses.cal('ganimet'); toz(o.sandikM.position.x, 1, o.sandikM.position.z, { n: 34, renk: Z.tm.mes, hiz: 3, yuk: 5, om: 1 }); const p0 = O.kosu.para; paraDus(18, o.sandikM.position.x, o.sandikM.position.z); iksirDus(); if (bolumu() === 0 && Math.random() < SANDIK_ES[D.df]) esyaDus(o.sandikM.position.x, o.sandikM.position.z, esliUret(D.df + 1, D.d)); ganimetGoster(O.kosu.para - p0); }
 
@@ -3434,7 +3434,7 @@ let Grv = null;
 function kosuBitti() { // zafer ya da yenilgi: ödüller herkese ayrı
   if (O.kapandi) return; O.kapandi = 1; const z = D.p === 2, q = O.kosu, b = O.ben, B = modu(); Ses.cal(z ? 'zafer' : 'yenilgi'); if (z && !b.drm) b.rig.oyna('Dans', { s: 30, don: 1, v: .5, gir: .4 });
   if (B) B.son(z, q); else if (z) {
-    const gn = D.gn && gunNo() === D.gn && K.gzn !== D.gn, n = boyEsya() + (gn ? 1 : 0); for (let i = 0; i < n; i++) { const e = esyaUret(D.df + 1, D.d); q.esya.push(e); cantayaKoy(e); } paraDus(gn ? 120 : 40, b.x, b.z); muhurVer((D.df === 3 ? 2 : 1) + (gn ? 2 : 0), 0); if (gn) { K.gzn = D.gn; say('gunluk'); q.not = 'Günün zindanı ödülü alındı: fazladan eşya, altın ve 2 Dev Mührü.'; }
+    const gn = D.gn && gunNo() === D.gn && K.gzn !== D.gn, n = boyEsya() + (gn ? 1 : 0) + (D.df ? 0 : 1); for (let i = 0; i < n; i++) { const e = esyaUret(D.df + 1, D.d); q.esya.push(e); cantayaKoy(e); } paraDus(gn ? 120 : 40, b.x, b.z); muhurVer((D.df === 3 ? 2 : 1) + (gn ? 2 : 0), 0); if (gn) { K.gzn = D.gn; say('gunluk'); q.not = 'Günün zindanı ödülü alındı: fazladan eşya, altın ve 2 Dev Mührü.'; }
     const c = NADIR[D.df + 1]; ganimetIsin(b.x + Math.sin(b.yaw) * 2, b.z + Math.cos(b.yaw) * 2, c[2]); duyur(q.esya.map(e => e.ad).join(' ve ') + ' düştü!'); $('#duyuru').style.color = c[1]; K.acik[D.d] = Math.max(K.acik[D.d], Math.min(3, D.df + 1)); O.okuBek = D.d; if (D.d < 2 && K.acik[D.d + 1] < 0) K.acik[D.d + 1] = 0;
     say('zindan'); say('zindan' + D.d); say('sinif_' + b.sl); if (!q.dusme) say('dusmeden'); if (D.df === 3) say('cehennem'); if (Ag.grup && oyuncular().length > 1) say('grup');
   } else q.xp *= .6;
@@ -3460,7 +3460,7 @@ function secimCiz(k) {
   const kart = L => `<div class="zin">${L.map(i => { const z = ZINDAN[i], kp = i < 3 && K.acik[i] < 0 && kl; return `<button class="zk ${secim.d === i ? 'se' : ''} ${kp ? 'kil' : ''}" data-z="${i}" ${!kl || kp ? 'disabled' : ''} aria-pressed="${secim.d === i}">${afis(i)}<h3>${z.ad}</h3><p>${kp ? `Önce ${ZINDAN[i - 1].ad} bitirilmeli` : i > 2 ? z.kisa : 'Boss: ' + z.dus[5]}</p></button>`; }).join('')}</div>`;
   const bnot = (a, b) => { const k = secim.kb; return k < 3 ? '<b>Tekli:</b> düşmanlar tek kişiye göre ayarlı.' : `<b>${k === 3 ? '3\'lü' : '5\'li'}:</b> düşmanlar daha güçlü ve kalabalık, ${k === 3 ? a : b}.${uc && ks < k - 1 ? ` <b class="uy">En az ${k - 1} kişiye göre ayarlı, ${ks < 2 ? 'tek başına' : ks + ' kişiyle'} zorlanırsın.</b>` : ''}`; };
   const boy = () => `<div class="kis" role="group" aria-label="Grup boyu">${(uc && !Ag.grup ? [1, 3, 5] : [3, 5]).map(n => `<button data-kb="${n}" class="${secim.kb === n ? 'se' : ''}" ${!kl || ks > n ? 'disabled' : ''} aria-pressed="${secim.kb === n}">${n === 1 ? 'Tekli' : n === 3 ? '3\'lü' : '5\'li'}</button>`).join('')}</div>`, zor = `<div class="zor">${ZORLUK.map((z, i) => `<button data-f="${i}" style="--r:${NADIR[i + (dev ? 2 : 1)][1]}" class="${secim.df === i ? 'se' : ''}" ${!kl || i > ac ? 'disabled' : ''} aria-pressed="${secim.df === i}">${z[0]}<small>${i > ac && kl ? 'kilitli' : 'değer ' + T.gs[i]}</small></button>`).join('')}</div>`, uy = g < on - 15 ? ` <b class="uy">Eşya değerin ${g}, önerilen ${on}.</b>` : '';
-  let ic; if (m === 'z') ic = kart([0, 1, 2]) + boy() + zor + `<p class="odul">${bnot('boss 2 eşya düşürür', 'boss 3 eşya düşürür')}<br>${secim.df < 2 ? 'Sandıklardan da eşya çıkabilir. ' : ''}Boss eşyası: <b style="color:${c[1]}">${c[0]}</b>. Bitirince <b>${secim.df === 3 ? 2 : 1} Dev Mührü</b> kazanırsın.${uy}<br><b>${T.kural[0]}:</b> ${T.kural[1]}</p>`;
+  let ic; if (m === 'z') ic = kart([0, 1, 2]) + boy() + zor + `<p class="odul">${bnot(`boss ${secim.df ? 2 : 3} eşya düşürür`, `boss ${secim.df ? 3 : 4} eşya düşürür`)}<br>${secim.df ? secim.df < 2 ? 'Sandıklardan da eşya çıkabilir. ' : '' : 'Kolayda boss 1 fazla eşya düşürür, her sandıktan eşya çıkar. '}Boss eşyası: <b style="color:${c[1]}">${c[0]}</b>. Bitirince <b>${secim.df === 3 ? 2 : 1} Dev Mührü</b> kazanırsın.${uy}<br><b>${T.kural[0]}:</b> ${T.kural[1]}</p>`;
   else if (m === 'g') { const al = K.gzn === gunNo(); ic = `<div class="mk">${afis(secim.d)}<div><h3>${T.ad}</h3>${G.k.map(i => `<p><b style="color:${GKURAL[i][2] ? '#8fe59b' : '#ff9d80'}">${GKURAL[i][0]}.</b> ${GKURAL[i][1]}</p>`).join('')}<p class="${al ? '' : 'art'}">${al ? 'Bugünün ödülünü aldın. Yarın yeni zindan ve yeni kurallar gelir.' : 'Günün ilk bitirişinde fazladan 1 eşya, 3 kat altın ve 2 Dev Mührü.'}</p></div></div>` + boy() + zor + `<p class="odul">${bnot('boss 2 eşya düşürür', 'boss 3 eşya düşürür')}${uy}</p>`; }
   else if (dev) { const mh = muhurSay(); ic = kart([4, 5, 6]) + boy() + zor + `<p class="odul"><b>${T.kural[0]}:</b> ${T.kural[1]}<br>Dev sandığı: <b style="color:${c[1]}">${c[0]}</b> eşya ve üstünde bir <b>Dev Gücü</b>. Sandık <b class="${mh < DEV_MUHUR ? 'uy' : ''}">${DEV_MUHUR} Dev Mührü</b> ister, sende ${mh} var.${mh < DEV_MUHUR ? ' Mühürsüz de girebilirsin, o zaman sıradan eşya düşer.' : ''}${uy}</p>`; }
   else ic = BOLUM[T.m]?.secim?.({ T, boy, zor, kl, uy, c, bnot }) || '';
