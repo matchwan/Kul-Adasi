@@ -1561,10 +1561,11 @@ const xpGerek = sv => 50 + sv * 42;
 function xpVer(x) { K.xp += x; let y = 0; while (K.xp >= xpGerek(K.sv) && K.sv < 30) { K.xp -= xpGerek(K.sv); K.sv++; K.puan += 3; y++; } return y; }
 // Boss eşyası: kademe zorluktan gelir, tür bütün yuvalar arasından şansla seçilir, eksik parça geç de gelebilir, 10 eşyada güvence var
 // Şans güvencesi: eksik parça o kademede 10 eşya boyunca gelmezse sıradaki eşya o olur
-const GUVENCE = 10;
+
 function turSec(nd) {
   const h = K.kah[K.sinif || K.on], S = (h.srk ||= {})[nd] ||= {}, say = {}, T = [...new Set(YUVA.map(([, t]) => t))]; for (const e of h.esya) if (e.nd >= nd) say[e.y] = (say[e.y] || 0) + 1;
-  const gec = T.filter(t => (say[t] || 0) < (t === 'kupe' || t === 'yuzuk' ? 2 : 1) && (S[t] || 0) >= GUVENCE).sort((a, b) => S[b] - S[a])[0], y = gec || sec(YUVA)[1]; for (const t of T) S[t] = t === y ? 0 : (S[t] || 0) + 1; return y;
+  // Eksik parçanın ağırlığı, gelmediği her düşüşte %15 artar (en çok 5 kat). Hiçbir zaman kesinleşmez
+  const W = T.map(t => { const n = t === 'kupe' || t === 'yuzuk' ? 2 : 1; return n * ((say[t] || 0) < n ? Math.min(5, 1 + .15 * (S[t] || 0)) : 1); }); let r = Math.random() * W.reduce((a, b) => a + b, 0), y = T[T.length - 1]; for (let i = 0; i < T.length; i++) if ((r -= W[i]) < 0) { y = T[i]; break; } for (const t of T) S[t] = t === y ? 0 : (S[t] || 0) + 1; return y;
 }
 function esyaUret(nd, d) { const y = turSec(nd); return { ...esyaYap(K.sinif, y, nd, 100 + nd * 100 + Math.min(2, d) * 12 + tam(rast(0, 8)), d), yeni: 1 }; }
 const satBedel = e => (8 + e.nd * 22) * 2 ** (e.yk || 0) * (e.dg ? 3 : 1);
@@ -2224,7 +2225,7 @@ function dunyaAl(W) { // kurucunun gönderdiği dünya
 }
 
 // ===== 10. OYUN AKIŞI =====
-const IPUCU = ['Darbe tam inerken kaçınırsan zaman yavaşlar ve 2 saniye daha sert vurursun.', 'Yerdeki kızıllık dolmadan çık. Dolunca geç olur.', 'Aynı renk, tür ve yoldan iki eşya birleşir, +1 olur ve bonusu açılır.', '+2 ve +3 için Öz Ocağı\'ndan çıkan öz gerekir.', 'Güç eşyası alevli, defans eşyası kalkanlı görünür. İkisi birbiriyle birleşmez.', 'Üçüncü hafif vuruş ağır iner, düşmanı sendeletir.', 'Kılıç ve baltayla tam darbe anında blok açan hiç hasar almaz.', 'Her zindanın kendi kuralı vardır. Seçim ekranında yazar.', 'Mavi iksir mananı doldurur. Uzun dövüşe onsuz girme.', 'Düşen arkadaşının yanında düğmeyi basılı tutarsan kalkar.', 'Günün zindanı her gece değişir, ilk bitirişte fazladan eşya verir.', 'Dev Mührü zindan boss\'larından çıkar, dev sandığını o açar.', 'Takımyıldız puanları bütün kahramanlarına işler.', 'Ocak ne kadar parlaksa köy o kadar güvendedir.', 'Haritadaki sarı noktalar odanın görevini gösterir.'];
+const IPUCU = ['Darbe tam inerken kaçınırsan zaman yavaşlar ve 2 saniye daha sert vurursun.', 'Yerdeki kızıllık dolmadan çık. Dolunca geç olur.', 'Bir renkte eksik parçan varsa, gelmediği her düşüşte çıkma ihtimali biraz artar.', 'Aynı renk, tür ve yoldan iki eşya birleşir, +1 olur ve bonusu açılır.', '+2 ve +3 için Öz Ocağı\'ndan çıkan öz gerekir.', 'Güç eşyası alevli, defans eşyası kalkanlı görünür. İkisi birbiriyle birleşmez.', 'Üçüncü hafif vuruş ağır iner, düşmanı sendeletir.', 'Kılıç ve baltayla tam darbe anında blok açan hiç hasar almaz.', 'Her zindanın kendi kuralı vardır. Seçim ekranında yazar.', 'Mavi iksir mananı doldurur. Uzun dövüşe onsuz girme.', 'Düşen arkadaşının yanında düğmeyi basılı tutarsan kalkar.', 'Günün zindanı her gece değişir, ilk bitirişte fazladan eşya verir.', 'Dev Mührü zindan boss\'larından çıkar, dev sandığını o açar.', 'Takımyıldız puanları bütün kahramanlarına işler.', 'Ocak ne kadar parlaksa köy o kadar güvendedir.', 'Haritadaki sarı noktalar odanın görevini gösterir.'];
 // Grup boyu: tekli tek kişiye, 3'lü en az 2, 5'li en az 4 kişiye göre ayarlanır. Dev avı ve baskında yalnız giren sayısı işler
 const BOYLU = new Set([0, 1, 4, 6]), boyVar = () => BOYLU.has(ZINDAN[D.d].m || 0), boyEn = () => D.kb < 3 ? 1 : boyVar() ? D.kb - 1 : D.kb === 5 ? 2 : 1, BOY_V = [1, 1, 1.15, 1.4, 1.58, 1.7], boyVur = () => boyVar() ? BOY_V[Math.min(5, O.esN)] : 1, boyHiz = () => boyVar() ? 1 + .07 * (Math.min(5, O.esN) - 1) : 1, boyAd = k => k < 3 ? 'tekli' : k === 3 ? '3\'lü' : '5\'li', boyEsya = () => boyVar() ? D.kb === 5 ? 3 : D.kb === 3 ? 2 : 1 : D.kb === 5 ? 2 : 1;
 function kosuBaslat(d, df, kb = 3, gn = 0) { D = { ...yeniDunya(), p: 1, d, df, kb, gn, can: ZINDAN[d].can ?? 3, sd: 1 + Math.floor(Math.random() * 1e6) }; zindanaGir(); }
