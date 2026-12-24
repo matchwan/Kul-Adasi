@@ -822,7 +822,7 @@ async function peerGrubu(kod, kurucu) {
     let sor = 0; c.on('open', () => setTimeout(() => { if (!sor && rol === 'k' && c.open) al(c); }, 500));
     c.on('data', d => {
       if (!d || kapali) return; if (d.t === 'b') { sor = 1; if (rol === 'k' && !kop && simdi() - yayT_ < 1500) c.send({ b: { n: 1 + diri(c.peer), e: dev } }); else c.send({ b: 0 }); return; }
-      if (rol !== 'k') return kapat(c); if (d.t === 'g') { sor = 0; al(c); return; } if (d.t === 'c') { bag.delete(c); tablo.delete(c.peer); return; }
+      if (rol !== 'k') return kapat(c); if (d.t === 'g') { sor = 0; al(c); return; } if (d.t === 'c') { bag.delete(c); const v = tablo.get(c.peer); if (v && Kop.kosuda()) { v.ayr = 1; son.set(c.peer, -1e9); } else tablo.delete(c.peer); if (!bag.size) uyeT = 0; return; }
       if (d.v && typeof d.v === 'object' && !at_.has(c.peer)) { al(c); if (bag.has(c)) canli(c, d.v); }
     });
     const bit = () => { if (!bag.delete(c)) return; if (Kop.kosuda() && tablo.has(c.peer)) son.set(c.peer, -1e9); else tablo.delete(c.peer); }; c.on('close', bit); c.on('error', bit);
@@ -840,7 +840,7 @@ async function peerGrubu(kod, kurucu) {
   const kopar = async () => {
     const K0 = kop = { t0: simdi() }; kapat(hat); const sira = [...tablo].filter(([, v]) => !v.bot && !v.W && v.j > 0).map(([id, v]) => [v.j, id]).concat([[O.ben.j, ben]]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).findIndex(a => a[1] === ben);
     while (!kapali && kop === K0) {
-      const t = simdi() - K0.t0; if (t > 60000) { this_vazgec(); return; }
+      const t = simdi() - K0.t0; if (t > 60000 && !Kop.kosuda()) { this_vazgec(); return; }
       if (await pHazir() && kop === K0 && !kapali) {
         const v = await ara(aralik(), 2600); if (kapali || kop !== K0) { kapat(v?.c); return; } if (v) { tut(v); for (let i = 0; i < 30 && kop === K0; i++) await bekle_(100); if (kop !== K0 || kapali) return; kapat(hat); }
         else if (simdi() - K0.t0 > 5000 + sira * 4500) { for (const n of [dev + 1, dev + 2]) { try { const q = await yeniP(adr(n), 5000); if (kapali || kop !== K0) { q.destroy(); return; } dev = n; devral(q); return; } catch (e) { if (e.tur !== 'unavailable-id') break; } } }
@@ -2074,7 +2074,7 @@ function odaSifirla() { for (const e of [...O.dus.values()]) dusSil(e, 1); O.zam
 function kurucuIsle(dt) {
   if (O.talim) { Talim.isle(dt); return; }
   D.t += dt; for (let i = O.zam.length - 1; i >= 0; i--) if ((O.zam[i].t -= dt) <= 0) { const f = O.zam.splice(i, 1)[0].f; f(); }
-  O.esG = oyuncular().filter(p => p.zin).length; O.esN = Math.max(1, Math.max(boyEn(), O.esG) - Bot.eksik()); const c = canlilar(), hep = oyuncular().filter(p => p.zin);
+  O.esG = oyuncular().filter(p => p.zin).length; O.esN = Math.max(boyEn(), O.esG); const c = canlilar(), hep = oyuncular().filter(p => p.zin);
   if (O.bitis > 0) { if ((O.bitis -= dt) <= 0) { D.p = 2; O.bitis = 0; } return; } if (modu()?.kurucu?.(dt, c, hep)) return;
   if (!c.length && hep.length) { O.silT += dt; if (O.silT > 2.6) { O.silT = 0; if (D.can > 0) { D.can--; odaSifirla(); } else D.p = 3; } return; } O.silT = 0;
   if (D.rs === 2) { const s = Z.odalar[D.o + 1]; if (s && c.some(p => odaNo(p.x, p.z) === s.i && Math.abs(p.x - s.x) < s.gx - 1.2 && Math.abs(p.z - s.z) < s.gz - 1.2)) odaBasla(s.i); return; }
@@ -2236,7 +2236,7 @@ function zindanaGir() {
 function temizle() { DevCiz.sil(); for (const B of Object.values(BOLUM)) B.sil?.(); DevG.sifirla(); tehTemiz(); Ruh.temizle(); OdaCiz.sil(); O.ben.oz = O.ben.sl === 'kam' ? 2 : 0; O.ben.ruhL = [0, 0]; O.ben.ruhS = 0; for (const e of [...O.dus.values()]) dusSil(e, 1); for (const o of O.olu) rigSil(o.e); for (const a of O.alan) sZin.remove(a.m); for (const m of O.mer) sZin.remove(m.m); for (const f of FX) f.m.parent?.remove(f.m); O.olu.length = O.alan.length = O.mer.length = O.bol.length = O.zam.length = FX.length = 0; O.hedef = null; O.no = 1; O.bekS = 0; O.bitis = 0; O.silT = 0; O.kapandi = 0; for (const p of O.oy.values()) { p.donma = 0; if (p.rig) { p.rig.u.uEri.value = 0; p.rig.ey = p.rig.eski = p.rig.tur = p.rig.sira = null; p.rig.tak_ = 0; } } }
 function yenidenDog() { const b = O.ben, o = Z.odalar[D.rs === 1 ? Math.max(0, D.o - 1) : D.o], s = Z.odalar[Math.min(o.i + 1, Z.odalar.length - 1)], y = o.kapi ? Math.atan2(o.kapi.dx, o.kapi.dz) : 0, i = b.j ? (b.j - 1) % 5 : 0; for (const a of O.alan) a.ip = 1; O.bol.length = 0; b.x = o.x + (i % 3 - 1) * 1.3 * (O.oy.size > 1 ? 1 : 0); b.z = o.z + (o.tip === 'muhur' || odaMerkez(o) ? 3 : 0) + (i > 2 ? 1.3 : 0); carp(b, .4); b.yaw = y; Goz.yaw = y; Goz.pit = .17; b.drm = 0; b.hp = b.mh; b.kal = 0; b.mana = b.mm; b.eyl = b.yuv = b.it = null; b.inv = 2; b.sta = 100; b.sersem = 0; modu()?.dog?.(b, i); carp(b, .4); tehTemiz(); b.oz = b.sl === 'kam' ? 2 : 0; if (D.rst) { duyur(`Grup düştü. Kalan hak: ${D.can}`, 'k'); if (iksirSay() < 2) { K.iksir[0] += 2 - iksirSay(); b.iksir = iksirSay(); } if (manaSay() < 2) K.miks[0] += 2 - manaSay(); } }
 function kampaDon() { O.talim = 0; $('#hud').classList.remove('tl'); $('#kesR').hidden = true; if (O.sahne === 'zindan') { kaydet(); $('#duyuru').style.color = ''; } temizle(); O.sahne = 'kamp'; if (Hes.bek) setTimeout(() => Hes.esitle(), 400); D.p = 0; D.rst = 0; O.hazir = 0; aktifS = sKamp; const b = O.ben; b.drm = 0; b.eyl = b.yuv = null; b.rd = 0; b.zin = false; benHazirla(); b.hp = b.mh; $('#karart').style.opacity = 0; for (const p of O.oy.values()) rigYenile(p, 1); Ses.ortam(55); ekranAc(Ag.grup ? 'grup' : 'ana'); Oyku.sira(); }
-function kosudanCik() { if (O.talim) { Talim.bitir(); return; } if (bolumu() === 5) { Oyku.faz = ''; kampaDon(); return; } if (Ag.grup) { grupAyril(); } kampaDon(); }
+function kosudanCik() { if (O.talim) { Talim.bitir(); return; } if (bolumu() === 5) { Oyku.faz = ''; kampaDon(); return; } if (Ag.grup) { $('#kod').value = Ag.kod; Tan.sek = 'kod'; grupAyril(); } kampaDon(); }
 
 // ===== 11. GÖRÜNÜM GÜNCELLEME =====
 // ===== KAM: davulu, tokmağı, tacı ve çağırdığı hayaletler =====
@@ -3221,7 +3221,7 @@ const Kop = {
   sabir() { const t = performance.now(); if (O.sahne === 'zindan' && !O.hazir || acikEkran === 'yukle' || acikEkran === 'kadro') this.hT = t; return t - this.hT < 9000 && this.hT ? 14000 : 5000; },
   tik() {
     const g = Ag.mod === 'peer' ? Ag.grup : null, k = g?.kop, e = $('#kopS'), ac = !!k && !k.sessiz && performance.now() - k.t0 > 600; if (e.hidden === ac) { e.hidden = !ac; if (ac) { G.mx = G.my = G.vur = G.blok = G.etk = 0; $('#kopT').hidden = !this.kosuda(); $('#kopT').onclick = () => { Ses.cal('tik'); g.vazgec(); }; $('#kopA').onclick = () => { Ses.cal('tik'); e.hidden = true; const z = O.sahne === 'zindan'; grupAyril(); if (z) kampaDon(); else ekranAc('ana'); }; } }
-    if (ac) $('#kopY').textContent = `Yeniden bağlanılıyor… ${Math.max(0, Math.ceil(60 - (performance.now() - k.t0) / 1000))} sn.${this.kosuda() ? ' Arkadaşların oynuyorsa kahramanını bu sırada bot oynatır.' : ''}`;
+    if (ac) { const y = this.kosuda() ? 'Yeniden bağlanılıyor… Sen dönene kadar kahramanını bot oynatır.' : `Yeniden bağlanılıyor… ${Math.max(0, Math.ceil(60 - (performance.now() - k.t0) / 1000))} sn.`; if ($('#kopY').textContent !== y) $('#kopY').textContent = y; }
     if (!g || k || g.rol !== 'k') return; const t = performance.now(), sb = this.sabir(); if (O.sahne === 'kamp') { for (const [id] of [...g.tablo]) if (t - (g.son.get(id) || 0) > 15000) g.tablo.delete(id); if (Bot.L.size) { Bot.L.clear(); g.sanal.clear(); } return; } if (!this.kosuda() || !O.hazir) return;
     for (const [id, v] of [...g.tablo]) { const y = t - (g.son.get(id) || 0); if (y > 20000 && v.sd !== D.sd) g.tablo.delete(id); if ((y > sb || y > 1e8) && v.sd === D.sd) { g.tablo.delete(id); if (![4, 5].includes(bolumu())) Bot.ac(id, v, 1); } }
     if (Bot.L.size && 1 + g.tablo.size + g.sanal.size > Math.max(D.kb, 1 + g.sanal.size)) Bot.sil(g.sanal.keys().next().value);
@@ -3236,10 +3236,10 @@ const Kop = {
   dondu(id) { const b = Bot.L.get(id); Bot.L.delete(id); if (b && this.kosuda() && b.t > 1.5) olay('m', `${b.ad} geri döndü.`); arayuzKirli = 1; },
 };
 const Bot = {
-  L: new Map(), eksik() { let n = 0; for (const b of this.L.values()) if (b.t > 60) n++; return n; },
+  L: new Map(),
   ac(id, v, ses) {
     if (this.L.has(id)) return; const ad = String(v.n || 'Arkadaş').replace(/ \(bot\)$/, '').slice(0, 10), p = O.oy.get(id), sl = SILAH[v.sl] ? v.sl : 'kilic', b = { id, ad, sl, x: p ? p.x : sayi(v.x), z: p ? p.z : sayi(v.z), yaw: sayi(v.y), mh: Math.max(1, sayi(v.mh, 100)), hp: Math.max(1, sayi(v.hp, 100)), drm: sayi(v.st), yer: 20, q: sayi(v.q), ev: [], dm: sayi(v.dm), vur: 1, yet: 4, sira: 0, kk: 0, t: 0, inv: 1.5, hiz: 0, tk: 0, rst: D.rst, guc: gucGS(clamp(sayi(v.gs, 100), 100, 900)) * 1.3, no: this.L.size, h: 0 };
-    b.v = { ...v, W: null, bot: 1, mk: 0, n: ad + ' (bot)', j: 90 + this.L.size, kl: 0, bl: 0, se: 0 }; this.L.set(id, b); this.yaz(b); if (ses) olay('m', `${ad} koptu, kahramanını bot oynatıyor.`); arayuzKirli = 1;
+    b.v = { ...v, W: null, bot: 1, mk: 0, n: ad + ' (bot)', j: 90 + this.L.size, kl: 0, bl: 0, se: 0 }; this.L.set(id, b); this.yaz(b); if (ses) olay('m', `${ad} ${v.ayr ? 'ayrıldı' : 'koptu'}, kahramanını bot oynatıyor.`); delete b.v.ayr; arayuzKirli = 1;
   },
   sil(id) { this.L.delete(id); Ag.grup?.sanal?.delete(id); arayuzKirli = 1; },
   yaz(b) { b.ev = b.ev.filter(e => O.t - e.t < 1.1).slice(-20); Object.assign(b.v, { hb: ++b.h + 1e6, sd: D.sd, x: yv(b.x), z: yv(b.z), y: yv(b.yaw), hz: tam(b.hiz * 10), hp: tam(b.hp), mh: b.mh, st: b.drm, dm: tam(b.dm), rz: tam(b.kk * 100), q: b.q, ev: b.ev.map(e => [e.q, ...e.a]) }); Ag.grup?.sanal?.set(b.id, b.v); },
