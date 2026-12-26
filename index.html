@@ -1352,8 +1352,12 @@ function sonBoy(w, h) { SON.rt?.dispose(); SON.b.forEach(b => b.dispose()); cons
 function hafifRenk() { const g = R.getContext(); try { if (!g.R11F_G11F_B10F || !g.getExtension('EXT_color_buffer_float')) return 0; const t = g.createTexture(), f = g.createFramebuffer(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.R11F_G11F_B10F, 4, 4, 0, g.RGB, g.HALF_FLOAT, null); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); const v = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE && !g.getError(); g.bindFramebuffer(g.FRAMEBUFFER, null); g.bindTexture(g.TEXTURE_2D, null); g.deleteFramebuffer(f); g.deleteTexture(t); R.state.reset(); const ck = g.getInternalformatParameter(g.RENDERBUFFER, g.R11F_G11F_B10F, g.SAMPLES); SON.azC = ck?.length && Math.max(...ck) >= 4 ? 1 : 0; return v ? 1 : 0; } catch (e) { return 0; } }
 function hedefYap(w, h, o) { const r = new THREE.WebGLRenderTarget(w, h, o); if (SON.az && (!o.samples || SON.azC)) { r.texture.format = 'RGB'; r.texture.internalFormat = 'R11F_G11F_B10F'; } r.texture.generateMipmaps = false; return r; }
 function gecis(m, hd) { SON.q.material = m; R.setRenderTarget(hd); R.render(SON.s, SON.k); }
+// Çizim kodları saklanır: three.js son kullanan efekt bitince kodu siler, sonraki vuruşta ekran kartı baştan derler ve oyun anlık takılır.
+// Her kaynağın ilk malzemesi ve her hazır program elde tutulur
+{ const TUT = new Set(), sil = THREE.Material.prototype.dispose; THREE.Material.prototype.dispose = function () { if (this.isShaderMaterial) { const k = this.vertexShader + this.fragmentShader; if (!TUT.has(k) && R.properties.get(this).programs?.size) { TUT.add(k); return; } } sil.call(this); }; }
+const progTut = () => { const P = R.info.programs; for (let i = 0; i < P.length; i++) if (!P[i].tut) { P[i].tut = 1; P[i].usedTimes++; } };
 function goruntule(dt) {
-  if (!SON.rt) return; izgKare(O.t); R.setRenderTarget(SON.rt); R.render(aktifS, kamera); if (!SON.rt.samples) { const g = R.getContext(); g.invalidateFramebuffer?.(g.FRAMEBUFFER, SON.dr ||= [g.DEPTH_ATTACHMENT]); } /* derinlik belleğe yazılmadan atılır */ const n = (SON.b.length + 1) / 2, as = i => SON.b[i * 2], ye = i => SON.b[i * 2 + 1]; let on = SON.rt; for (let i = 0; i < n; i++) { const u = SON.on.uniforms; u.t.value = on.texture; u.p.value.set(.75 / on.width * 1.5, .75 / on.height * 1.5); u.e.value = i ? 0 : 1; gecis(SON.on, as(i)); on = as(i); }
+  if (!SON.rt) return; izgKare(O.t); R.setRenderTarget(SON.rt); R.render(aktifS, kamera); progTut(); if (!SON.rt.samples) { const g = R.getContext(); g.invalidateFramebuffer?.(g.FRAMEBUFFER, SON.dr ||= [g.DEPTH_ATTACHMENT]); } /* derinlik belleğe yazılmadan atılır */ const n = (SON.b.length + 1) / 2, as = i => SON.b[i * 2], ye = i => SON.b[i * 2 + 1]; let on = SON.rt; for (let i = 0; i < n; i++) { const u = SON.on.uniforms; u.t.value = on.texture; u.p.value.set(.75 / on.width * 1.5, .75 / on.height * 1.5); u.e.value = i ? 0 : 1; gecis(SON.on, as(i)); on = as(i); }
   for (let i = n - 2; i >= 0; i--) { const u = SON.yk.uniforms; u.t.value = on.texture; u.a.value = as(i).texture; u.p.value.set(1 / on.width, 1 / on.height); u.g.value = 1; gecis(SON.yk, ye(i)); on = ye(i); }
   const u = SON.bir.uniforms; SON.darbe = Math.max(0, SON.darbe - dt * 5.5); u.t.value = SON.rt.texture; u.b.value = on.texture; u.d.value = SON.darbe * .4; u.c.value.set(SON.dx, SON.dy); u.z.value = Math.random() * 40; u.g.value = .20 / Math.sqrt(n / 5); u.gr.value = SON.renk; u.or.value = EN / BOY; gecis(SON.bir, null);
 }
@@ -2165,7 +2169,7 @@ const YFX = {
 };
 function yetCiz(p, a, i) { if (!p.ben && uz(p.x, p.z, O.ben.x, O.ben.z) > 26) return; SADE.m = 1; SADE.x = p.ben && kalite ? 1 : 0; SADE.s = p.ben && kalite ? 1 : 0; SADE.k = kalite ? 5 : 1; SADE.p = p.ben ? 1 : 0; try { YFX[a.id]?.[i]?.(p, a.E, YRENK[a.id]); } catch (e) { console.warn('efekt', a.id, e); } SADE.m = SADE.s = SADE.k = SADE.x = Infinity; SADE.p = 1; }
 // Renk programları zindan açılırken derlenir, ilk yetenekte takılma olmaz
-function yfxIsit(x, z) { const C = YRENK.arinma; muhurFx(x, z, .01, C, .3); sutunFx(x, z, .01, .01, C, .3); kubbeFx(x, z, .01, C, .3); }
+function yfxIsit(x, z) { const once = new Set(sZin.children), C = YRENK.arinma; muhurFx(x, z, .01, C, .3); sutunFx(x, z, .01, .01, C, .3); kubbeFx(x, z, .01, C, .3); patlaFx(x, z, .01, 0xffffff, 1); zeminIsik(x, z, .01, 0xffffff, .3); simsek([x, .1, z], [x, .2, z], 0xffffff, .01, .3); if ([...oyuncular(), O.ben].some(p => p.sl === 'kam')) for (const ar of [0, 1, 2, 3, 4]) Ruh.ekle(O.ben, ar, x, z, .1, 1); for (const o of sZin.children) if (!once.has(o)) o.traverse(q => { q.frustumCulled = false; }); goruntule(0); /* yükleme ekranının ardında bir kez çizilir */ }
 // ----- Mana -----
 const YMANA = { ruhcagir: 20, ruhpat: 22, lanet: 24, karsi: 18, zcapa: 20, sancak: 26, baltat: 24, sicra: 22, bedel: 24, avla: 18, tuzak: 18, sekme: 22, atestopu: 26, kulbulut: 22, korzincir: 28, filiz: 28, dalgai: 24, arinma: 30 };
 const MANA_S = { kilic: [85, 1.7], balta: [85, 1.7], yay: [100, 2], ates: [130, 2.5], yasam: [130, 2.5], kam: [120, 2.4] }; // en çok, saniyede dolan
@@ -5360,7 +5364,7 @@ let davT = 0; setInterval(() => { if (O.yuklendi && K.sinif && acikEkran === 'an
 
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261226141833';
+const SURUM = '261226172312';
 const Surum = {
   son: 0, var: 0,
   async bak() {
