@@ -26,3 +26,4 @@ Grup için **Grup kur**'a bas ve dört harfli kodu ya da davet bağlantısını 
 
 - [Three.js](https://threejs.org), [Tone.js](https://tonejs.github.io) ve [PeerJS](https://peerjs.com) (MIT)
 - Temel gövde ve hareketlerin bir bölümü Quaternius'un CC0 lisanslı paketlerinden uyarlandı
+- Yetenek, kut ve değer simgeleri [game-icons.net](https://game-icons.net) (CC BY 3.0), çizerler `kaynaklar.html` sayfasında
