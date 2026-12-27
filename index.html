@@ -1707,7 +1707,7 @@ function tasMat(tm, d, duvar) {
       .replace('#include <map_fragment>', `vec3 nh=texture2D(normalMap,vNormalMapUv).rgb;${dogal ? 'vec2 dgU=vMapUv,gX=dFdx(vMapUv),gY=dFdy(vMapUv);\n#ifndef AZ\nif(gn(vDn.xz*.17+19.)+(gn(vDn.xz*2.3)-.5)*.22>.52){dgU=vec2(vMapUv.x*.8-vMapUv.y*.6,vMapUv.x*.6+vMapUv.y*.8)*.83+.37;nh=textureGrad(normalMap,dgU,gX,gY).rgb;}\n#endif\n' : ''}vec2 dp=${duvar ? 'vec2(vDn.x+vDn.z,vDn.y)' : 'vDn.xz'};vec3 ds=texture2D(uDs,dp/64.).rgb;float g1=ds.r;float su=uIs*smoothstep(.40,.62,g1${duvar ? '+.25-vDn.y*.12' : '-nh.b*.16+.10'});vec3 tr=${dogal ? 'textureGrad(map,dgU,gX,gY)' : 'texture2D(map,vMapUv)'}.rgb;diffuseColor.rgb*=pow(tr,vec3(1.25))*uTm*${duvar ? '.62' : '.58'}*mix(.6,1.2,ds.g)*mix(vec3(1.),vec3(.42,.46,.47),su);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(clamp(.96-nh.b*.32,.45,1.),.07,su);')
       .replace('#include <normal_fragment_maps>', 'vec3 mapN=vec3((nh.rg*2.-1.),1.);mapN.xy*=1.25*(1.-su*.93);mapN.xy+=su*vec2(sin(dp.x*7.+uT*1.7)+sin(dp.y*9.-uT*1.3),cos(dp.y*8.+uT*1.5)+sin(dp.x*6.-uT))*.012;mapN=normalize(mapN);normal=normalize(tbn*mapN);')
-      .replace('#include <emissivemap_fragment>', `float ck=smoothstep(.34,.0,nh.b)*smoothstep(${d === 1 ? '.4,.58' : '.54,.72'},ds.b);totalEmissiveRadiance+=uPar*ck*uLv*(1.6+.9*sin(uT*1.3+dp.x*.7+dp.y*.9)+${d === 1 ? '1.6*gn(dp*2.2+vec2(uT*.35,-uT*.2))' : '0.'});`);
+      .replace('#include <emissivemap_fragment>', `float ck=smoothstep(.34,.0,nh.b)*smoothstep(${d === 1 ? '.4,.58' : '.54,.72'},ds.b);totalEmissiveRadiance+=uPar*ck*uLv*(1.6+.9*sin(uT*1.3+dp.x*.7+dp.y*.9)+${d === 1 ? '(.8+.8*sin(ds.r*17.+ds.g*9.-uT*1.1))' : '0.'});`);
   }; m.userData.tas = 1; m.defines.TASP = 1; m.customProgramCacheKey = () => 'tas' + d + (duvar ? 'd' : 'z'); return m;
 }
 // Gürültü dokusu: gökyüzü, su ve zemindeki gürültüyü her pikselde hesaplamak yerine tek okumayla verir
@@ -5595,7 +5595,7 @@ let davT = 0; setInterval(() => { if (O.yuklendi && K.sinif && acikEkran === 'an
 
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261227031754';
+const SURUM = '261227032726';
 const Surum = {
   son: 0, var: 0,
   async bak() {
