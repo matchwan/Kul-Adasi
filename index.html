@@ -3832,7 +3832,8 @@ const KST = { bozkurt: { s: 'balta', no: 1, ne: 'Gümüş pullu zırh, buz yeles
   korkurt: { s: 'balta', no: 2, kor: 1, n: 34701, ad: 'Kor Börü', ne: 'Çatlaklarından lav akan kara taş zırh, alev yele, omuzlarda yanardağ ve ağzı kor balta.', rh: 'ateş kurdu', rk: ['.62,.07,.0', '1.,.66,.16'], goz: [.065, 1.71, .14], ek: ['Ağır vuruşta alevli kurt ruhu öne atılır', 'Zindana lavın içinden doğarak girer', 'Ayak altında dönen kor mührü'], bz: [.085, .062, .058, .92], isik: 0xffa468, kn: 0xff4a10 },
   korkoc: { s: 'kilic', no: 2, kor: 1, n: 30505, ad: 'Volkan Koçu', ne: 'Sırtında tepeleri yanan bazalt sütunlar, lav halkalı koç boynuzları, yanardağ kalkan ve kor kılıç.', rh: 'ateş koçu', tam: 1, sol: 1, uz: .8, pelsiz: 1, rk: ['.62,.07,.0', '1.,.66,.16'], goz: [.07, 1.735, .10], ek: ['Ağır vuruşta alevli koç ruhu tos vurur', 'Zindana lavın içinden doğarak girer', 'Sırtında yanan bazalt sütunlar'], bz: [.10, .072, .066, .92], isik: 0xffa468, kn: 0xff4a10 },
   koranka: { s: 'yay', no: 2, kor: 1, n: 22172, ad: 'Kızıl Anka', ne: 'Alevden dev kanatlar, kor gözlü uzun anka kuyruğu, omuzlarda pençeler ve yanan yay.', rh: 'anka', tam: 1, sb: 1, alt: 1.28, ucar: .12, cift: 1, sol: 1.25, pelsiz: 1, uz: .5, rk: ['.62,.07,.0', '1.,.66,.16'], goz: [.062, 1.752, .085], ek: ['Ağır okta alevli anka ruhu dalar', 'Zindana lavın içinden doğarak girer', 'Kanatlar koşarken ve kaçarken açılır'], bz: [.36, .085, .045, .88], isik: 0xffa468, kn: 0xff4a10 },
-  korgeyik: { s: 'ates', no: 2, kor: 1, n: 27034, ad: 'Köz Geyiği', ne: 'Her ucunda alev yanan boynuzlar, eteği tutuşmuş kömür karası kaftan ve güneş asası.', rh: 'ateş geyiği', tam: 1, sb: 1, pelsiz: 1, uz: 1, rk: ['.62,.07,.0', '1.,.66,.16'], goz: [.045, 1.745, .075], ek: ['Büyük büyülerde alevli geyik ruhu şahlanır', 'Zindana lavın içinden doğarak girer', 'Boynuzlarının uçlarında mum gibi alevler'], bz: [.12, .085, .075, .9], bh: [1.0, .80, .62], ga: [1, .16, .02], gb: [1, .55, .08], isik: 0xffa468, kn: 0xff5a14 } };
+  korgeyik: { s: 'ates', no: 2, kor: 1, n: 27034, ad: 'Köz Geyiği', ne: 'Her ucunda alev yanan boynuzlar, eteği tutuşmuş kömür karası kaftan ve güneş asası.', rh: 'ateş geyiği', tam: 1, sb: 1, pelsiz: 1, uz: 1, rk: ['.62,.07,.0', '1.,.66,.16'], goz: [.045, 1.745, .075], ek: ['Büyük büyülerde alevli geyik ruhu şahlanır', 'Zindana lavın içinden doğarak girer', 'Boynuzlarının uçlarında mum gibi alevler'], bz: [.12, .085, .075, .9], bh: [1.0, .80, .62], ga: [1, .16, .02], gb: [1, .55, .08], isik: 0xffa468, kn: 0xff5a14 },
+  korkam: { s: 'kam', no: 2, kor: 1, n: 23808, ad: 'Kor Kuzgunu', ne: 'Hilal boynuzların arasında yanan güneş, kara kuzgun tüyleri, içi alev dolu kaburga zırh ve güneş davulu.', rh: 'kuzgun', tam: 1, sb: 1, pelsiz: 1, alt: 1.26, ucar: .12, oz: 1, uz: 1, rk: ['.62,.07,.0', '1.,.66,.16'], sol: 1.25, goz: [.005, 1.736, .108], ek: ['Ağır vuruşta alevli kuzgun ruhu kanat açar', 'Zindana lavın içinden doğarak girer', 'Göğsünde kaburgaların ardında yanan ateş'], bz: [.62, .40, .30, .9], isik: 0xffa468, kn: 0xff4a10 } };
 const KSR = { 0x9fe8ff: 0xff7a22, 0x2a7ae0: 0xb01800, 0x4fbcff: 0xff5a18, 0xbff0ff: 0xffb050, 0x6fd4ff: 0xff6a1a, 0xd8f6ff: 0xffd890, 0xbfeeff: 0xffa040, 0x6fc8ff: 0xff4a10 }, ksRn = k => KST[k]?.kor ? c => KSR[c] || c : c => c;
 const Kst = {
   V: {}, yk: {}, den: null,
@@ -6586,7 +6587,7 @@ const Magaza = {
 };
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261229202806';
+const SURUM = '261229204730';
 const Surum = {
   son: 0, var: 0,
   async bak() {
