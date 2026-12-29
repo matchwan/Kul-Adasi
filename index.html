@@ -3827,7 +3827,8 @@ const KST = { bozkurt: { s: 'balta', no: 1, ne: 'Gümüş pullu zırh, buz yeles
   koc: { s: 'kilic', no: 1, n: 30505, ad: 'Buzul Koçu', ne: 'Kalın gümüş plakalar, dev buz boynuzlar, buzdan dikilitaş kalkan ve buz kılıcı.', rh: 'koç', tam: 1, sol: 1, goz: [.07, 1.735, .10], ek: ['Ağır vuruşta koç ruhu tos vurur', 'Zindana buzun içinden doğarak girer', 'Sırtında buzul blokları'], bz: [.50, .66, .92, .85], isik: 0x7fd0ff, kn: 0x3f8fff },
   geyik: { s: 'ates', no: 1, n: 27034, ad: 'Kutup Geyiği', ne: 'Kutup ışığı gibi yanan yele, buzdan boynuzlar, kar tanesi işlemeli kaftan ve buz asa.', rh: 'geyik', tam: 1, sb: 1, geri: 1.1, goz: [.045, 1.745, .075], ek: ['Büyük büyülerde geyik ruhu şahlanır', 'Zindana buzun içinden doğarak girer', 'Eteğinde ve kurdelelerinde kutup ışığı'], bz: [.20, .30, .66, .9], bh: [.86, .93, 1.04], ga: [.02, .92, .46], gb: [.40, .10, 1], isik: 0xe6f2ff, kn: 0x4fe0c0 },
   dogan: { s: 'yay', no: 1, n: 22172, ad: 'Ak Tuğrul', ne: 'Buz tüylü dev kanatlar, kar beyazı tüyler, tüy biçimli gümüş zırh ve kanat biçimli buz yay.', rh: 'doğan', tam: 1, sb: 1, alt: 1.28, ucar: 1, sol: 1.25, pelsiz: 1, goz: [.062, 1.752, .085], ek: ['Ağır okta kanatlı doğan ruhu dalar', 'Zindana buzun içinden doğarak girer', 'Kanatlar koşarken ve kaçarken açılır'], bz: [1.0, 1.06, 1.16, .9], isik: 0xa8e6ff, kn: 0xbfe8ff },
-  ayaz: { s: 'kam', no: 1, n: 23808, ad: 'Ayaz Kamı', ne: 'Buzdan geniş boynuzlu taç, kar baykuşu tüyleri, çıngıraklı kurdeleler ve donmuş davul.', rh: 'baykuş', tam: 1, sb: 1, pelsiz: 1, alt: 1.26, ucar: .12, oz: 1, uz: .75, rk: ['.02,.36,.42', '.62,1.,.94'], sol: 1.25, goz: [.047, 1.692, .135], ek: ['Ağır vuruşta kar baykuşu ruhu süzülür', 'Zindana buzun içinden doğarak girer', 'Tacında ve davulunda buz sarkıtları'], bz: [.62, .82, .86, .9], isik: 0x7ff4ea, kn: 0x3fd8d0 } };
+  ayaz: { s: 'kam', no: 1, n: 23808, ad: 'Ayaz Kamı', ne: 'Buzdan geniş boynuzlu taç, kar baykuşu tüyleri, çıngıraklı kurdeleler ve donmuş davul.', rh: 'baykuş', tam: 1, sb: 1, pelsiz: 1, alt: 1.26, ucar: .12, oz: 1, uz: .75, rk: ['.02,.36,.42', '.62,1.,.94'], sol: 1.25, goz: [.047, 1.692, .135], ek: ['Ağır vuruşta kar baykuşu ruhu süzülür', 'Zindana buzun içinden doğarak girer', 'Tacında ve davulunda buz sarkıtları'], bz: [.62, .82, .86, .9], isik: 0x7ff4ea, kn: 0x3fd8d0 },
+  umay: { s: 'yasam', no: 1, n: 33713, ad: 'Kar Umayı', ne: 'Kar tanesi taç, kuğu kanatları, zambak yapraklı etek ve kuğu boynu asa.', rh: 'kuğu', tam: 1, sb: 1, alt: 1.30, ucar: .10, oz: 1, uz: .75, pelsiz: 1, rk: ['.10,.26,.58', '1.,.84,.96'], goz: [.024, 1.888, .172], ek: ['Ağır vuruşta kar kuğusu ruhu kanat açar', 'Zindana buzun içinden doğarak girer', 'Başının ardında ışıyan kar tanesi'], bz: [1.0, .90, .97, .9], isik: 0xffd6ea, kn: 0xff9fcf } };
 const Kst = {
   V: {}, yk: {}, den: null,
   L: s => Object.keys(KST).filter(k => KST[k].s === s),
@@ -6580,7 +6581,7 @@ const Magaza = {
 };
 // ===== 14. BAŞLAT =====
 // ===== Yeni sürüm haberi: yayındaki sürüm numarasına bakar, değişmişse menüde yenileme düğmesi çıkar. Yenileyince Kal kaldığı ekrana döndürür =====
-const SURUM = '261229160458';
+const SURUM = '261229163544';
 const Surum = {
   son: 0, var: 0,
   async bak() {
